@@ -1,0 +1,636 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{123A50}
+\definecolor{sea}{HTML}{006964}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Frobenius bounds for the arithmetic symmetric modulus},
+ pdfauthor={mgucs}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\M}{M_n(\mathbb C)}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cs}{c^{\mathrm{sym}}}
+\newcommand{\G}{\Gamma}
+\newcommand{\F}{\mathrm F}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\small\sffamily\color{sea}mgucs\quad / \quad Arithmetic symmetric modulus\hfil\color{ink}Preprint 1.0\quad\thepage}
+\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries MATRIX ANALYSIS \hfill PREPRINT\quad 13 DECEMBER 2026}
+\par\medskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink} Frobenius bounds for the\\[2pt]arithmetic symmetric modulus\\[6pt]}
+\noindent{\large\color{ink}The sharp constant in dimension three and a dimension-free estimate}
+\par\medskip
+\noindent\href{https://github.com/mgucs}{\textbf{mgucs}}\quad
+\href{https://github.com/mgucs/symmetric-modulus}{\small Source and verification files}
+\par\medskip
+\begin{abstract}
+For the arithmetic symmetric modulus we determine the best Frobenius triangle
+constant in dimension three for every number of summands. The proof uses
+a determinant constraint, a weighted inequality for four vectors and a
+finite interval certificate. In arbitrary dimension a separate two-component
+factorization gives the upper bound $\sqrt{10}/3$ using only polynomial
+inequalities. A pair of weighted shifts in dimension four separates the
+three-dimensional value from the dimension-free problem. In dimension five,
+two summands improve the previously recorded lower curve for every finite
+Schatten exponent above one.
+\end{abstract}
+
+\sect{Results and context}
+Write $|X|=(X^*X)^{1/2}$ and $S(X)=(|X^*|+|X|)/2$. For $m,n\ge2$ and
+$1\le p\le\infty$ define
+\[
+ \cs_p(m,n)=\sup_{(A_i)\ne0}
+ \frac{\norm{S(\sum_{i=1}^m A_i)}_p}{\norm{\sum_{i=1}^m S(A_i)}_p},
+ \qquad A_i\in\M .
+\]
+Here $\|\cdot\|_p$ is the Schatten norm and $\|\cdot\|_2=\|\cdot\|_\F$.
+The denominator is positive since $\tr S(X)=\tr|X|$.
+Zhang posed this problem in \cite[Problem 1.17]{Z}, also surveyed in
+\cite[Problem 7.14]{BZ}. The general upper bound there gives $\sqrt2$ at $p=2$.
+
+\begin{thm}\label{main}
+For every $m\ge2$,
+\[
+ \boxed{\quad\cs_2(m,3)=\sqrt{\frac{3}{2\sqrt2}}\quad}
+ \qquad\text{and}\qquad
+ \boxed{\quad\cs_2(m,n)<\frac{\sqrt{10}}3\quad(n\ge2).}
+\]
+For $n\ge4$ the squared constant is at least $3233/2977>3/(2\sqrt2)$.
+For $n\ge6$ it is at least $11111121/10221605$.
+\end{thm}
+The lower example for $n=3$ is known. See Hernandez's contribution in
+\cite{MI} and Carptopus \cite[Theorem 1.3]{C}, which treats sums of
+rank at most two in any $n\ge3$. The missing case in dimension three is
+an invertible sum. Our argument treats this case directly and recovers
+singular sums by continuity. Only the exact three-dimensional upper bound
+uses the interval certificate. We make no claim of optimality for $n\ge4$.
+
+The dimension-free question can be restricted to two summands if one
+allows the size to vary. Section~2 explains the reduction. Sections~3
+and~4 establish the uniform upper bound and construct explicit lower
+examples. Sections~5 and~6 deal with the exact three-dimensional problem.
+
+\newpage
+\sect{Positive blocks and a common reduction}
+For $T=\sum A_i$, $P_0=\sum |A_i^*|$ and $Q_0=\sum |A_i|$ we have
+\begin{equation}\label{block}
+ \begin{pmatrix}P_0&T\\ T^*&Q_0\end{pmatrix}\succeq0.
+\end{equation}
+Indeed, for $X=U\Sigma V^*$ the corresponding single block is
+$\binom UV\Sigma (U^*\ V^*)$. We will bound
+$\||T^*|+|T|\|_\F$ by a multiple of $\|P_0+Q_0\|_\F$ on the entire
+positive block cone. Compare the balanced formulation in \cite[Prop.~2.1]{C}.
+
+\begin{prop}[Two summands after doubling]\label{doubling}
+For any block \eqref{block}, there are two matrices $A_\pm$ of size $2n$
+with sum $T\oplus T^*$ and
+$S(A_+)+S(A_-)=D\oplus D$, where $D=(P_0+Q_0)/2$.
+Consequently $\cs_p(m,n)\le\cs_p(2,2n)$ for all $p$, and
+$\sup_{n\ge2}\cs_p(m,n)$ is independent of $m\ge2$.
+\end{prop}
+\begin{proof}
+Factor the block as $\binom UV(U^*\ V^*)$ and put
+\[
+ X_\pm=\binom{U}{\pm V},\qquad Y_\pm=\binom{V}{\pm U},
+ \qquad A_\pm=X_\pm Y_\pm^*/2.
+\]
+Since $X_\pm^*X_\pm=Y_\pm^*Y_\pm$, squaring gives
+$2|A_\pm^*|=X_\pm X_\pm^*$ and $2|A_\pm|=Y_\pm Y_\pm^*$.
+The off-diagonal blocks cancel. Both norms acquire the same direct-sum
+factor $2^{1/p}$, with factor one for $p=\infty$. Pad by zero matrices
+for the reverse inequality of the suprema.
+\end{proof}
+
+Suppose first that $T$ is invertible. Then $P_0>0$ since a null vector
+of $P_0$ belongs to $\ker T^*$. The Schur complement and monotonicity of
+the Frobenius norm on the positive cone yield
+\begin{equation}\label{minimum}
+ \|P_0+Q_0\|_\F^2\ \ge\
+ \min_{P>0}\|P+T^*P^{-1}T\|_\F^2 .
+\end{equation}
+Indeed $\tr(G^2-F^2)=\tr((G-F)(G+F))\ge0$ for $0\le F\le G$.
+Sublevel sets bound both $P$ and $Q=T^*P^{-1}T$, hence also
+$P^{-1}=T^{-*}QT^{-1}$. They are compact. At a minimizer, with $D=P+Q$,
+the derivative of half the objective in a Hermitian direction $Z$ is
+$\tr((D-P^{-1}TDT^*P^{-1})Z)$. Thus
+\begin{equation}\label{det}
+ D=P^{-1}TDT^*P^{-1},\qquad \det P=|\det T|,
+\end{equation}
+where we cancelled $\det D>0$. The determinant condition will only be
+needed in dimension three. For singular $T$ one may first add $\varepsilon I$
+to all four blocks of \eqref{block}, preserving positivity, and pass to
+the limit through invertible $T+\varepsilon I$ by continuity of the square root.
+
+Write $T=HW^*$ with $H=|T^*|$ and $W$ unitary. Let $f_i$ be an orthonormal
+eigenbasis of $H^{-1/2}PH^{-1/2}$ with eigenvalues $r_i=e^{t_i}$.
+Set $H^{1/2}f_i=\sqrt{\alpha_i}u_i$, $\|u_i\|=1$, $v_i=Wu_i$.
+Writing $U_i=u_iu_i^*$ and $V_i=v_iv_i^*$ gives
+\[
+ H=\sum_i\alpha_i U_i,\quad |T|=\sum_i\alpha_i V_i,\quad
+ P=\sum_i r_i\alpha_i U_i,\quad Q=\sum_i r_i^{-1}\alpha_i V_i.
+\]
+Put $g_{ij}=\tr U_iU_j=\tr V_iV_j$, $k_{ij}=\tr U_iV_j$.
+For any squared target constant $\lambda$, expansion gives
+\begin{align}
+ \mathcal E_\lambda
+ &=\tfrac12\bigl(\lambda\|P+Q\|_\F^2-\|H+WHW^*\|_\F^2\bigr)\notag\\
+ &=\sum_{i,j}\alpha_i\alpha_j
+ \bigl[(\lambda\cosh(t_i+t_j)-1)g_{ij}
+ -(1-\lambda e^{t_i-t_j})k_{ij}\bigr].\label{energy}
+\end{align}
+
+\newpage
+\sect{An upper bound in every dimension}
+We first prove the dimension-free part of Theorem~\ref{main}. This argument
+works for every $P>0$ in \eqref{minimum}.
+
+\begin{lem}[A vector certificate]\label{kernel}
+Suppose $f:\mathbb R\to\mathbb R^d$ and an orthogonal matrix $J$ satisfy,
+for all $t,u\in\mathbb R$,
+\begin{align}
+ f(t)\cdot J f(u)&\ge 1-\lambda e^{t+u},\label{cross}\\
+ \tfrac12\bigl(f(t)\cdot f(u)+f(-t)\cdot f(-u)\bigr)
+ &\le\lambda\cosh(t+u)-1.\label{same}
+\end{align}
+Then $\mathcal E_\lambda\ge0$ in every dimension.
+\end{lem}
+\begin{proof}
+In the real Hilbert space of tuples of Hermitian matrices with trace
+inner product take $X=\sum_i\alpha_i f(t_i)\otimes U_i$ and
+$Y=\sum_i\alpha_i J f(-t_i)\otimes V_i$.
+Use \eqref{cross} at $(t_i,-t_j)$ to bound the subtracted sum in
+\eqref{energy} by $\ip XY$. Then apply
+$\ip XY\le(\|X\|^2+\|Y\|^2)/2$ and \eqref{same}, using
+$k_{ij},g_{ij}\ge0$.
+\end{proof}
+
+Take
+\[
+ \lambda=10/9,\quad a=1/3,\quad b=12/25,\quad
+ \delta=1/(4\lambda)-a^2=41/360,\quad c=\sqrt{b^2+\delta}.
+\]
+Define $z(t)=\tanh(4t/3)$ and set
+\[
+ f(t)=e^{-t}\bigl(a-bz(t),\,cz(t)\bigr),\qquad J=\diag(1,-1).
+\]
+To check both inequalities put $h=-t-u$, $v=z(t)z(u)$ and $w=\tanh(2h/3)$.
+The addition formula gives
+\[
+ z(t)+z(u)=-(1+v)\tanh(4h/3),\qquad -1\le v\le w^2.
+\]
+For the latter bound, write $v$ as the ratio of the difference and sum
+of $\cosh(4(t+u)/3)$ and $\cosh(4(t-u)/3)$. It is largest when $t=u$.
+
+After division by $e^h$, the left side of \eqref{cross} becomes
+$a^2+ab(1+v)\tanh(4h/3)-\delta v$, affine in $v$.
+At $v=-1$ its value is $1/(4\lambda)\ge e^{-h}-\lambda e^{-2h}$.
+At $v=w^2$ we require
+\begin{equation}\label{firstpoly}
+ a^2+2ab w-\delta w^2\ge e^{-h}-\lambda e^{-2h}.
+\end{equation}
+The left side of \eqref{same} is
+\[
+ \cosh h\,[a^2+(b^2+c^2)v]+ab\sinh h\,(1+v)\tanh(4h/3).
+\]
+This increases with $v$. Using $\lambda-a^2=1$ at $v=w^2$ leaves
+\begin{equation}\label{secondpoly}
+ \cosh h-1\ge (2b^2+\delta)\cosh h\,w^2+2ab\sinh h\, w .
+\end{equation}
+
+The key feature is that at fixed $h$ the two tests are affine in the
+single variable $v$. The choice of hyperbolic tangent produces this
+property through its addition formula. The fraction $4/3$ keeps the
+degrees small after an exponential substitution.
+
+\newpage
+\subsection*{A short polynomial check}
+Let $x=e^{h/3}$, $U=x^4+1$ and $V=x^4-1$. Then $w=V/U$.
+Clearing positive factors in \eqref{firstpoly} and \eqref{secondpoly}
+reduces them to $P(x),Q(x)\ge0$ on $x>0$, where
+\begin{align*}
+ P(x)&=1800\bigl[x^6(a^2U^2+2abUV-\delta V^2)+(\lambda-x^3)U^2\bigr],\\
+ Q(x)&=45000\bigl[(x^3-1)^2U^2-(2b^2+\delta)(x^6+1)V^2
+                 -2ab(x^6-1)UV\bigr].
+\end{align*}
+The table gives the least coefficient in powers of $y$ of each polynomial
+in the middle column. All substitutions use $y\ge0$.
+\begin{center}
+\begin{tabular}{clrr}
+\hline
+Range of $x$& Polynomial & Degrees checked & Minimum\\ \hline
+$[0,1)$ & $(1+y)^{14}P(y/(1+y))$ & $0$--$14$ & 1600\\
+$[1,5/4)$ & $(1+4y)^{14}P((1+5y)/(1+4y))$ & $0$--$14$ & 1600\\
+$[5/4,\infty)$ & $4^{14}P((5+y)/4)$ & $0$--$14$ & 571\\
+$[1,\infty)$ & $Q(1+y)$ & $2$--$14$ & 4739\\ \hline
+\end{tabular}
+\end{center}
+In the last row the first two coefficients vanish and
+$Q(x)=x^{14}Q(1/x)$. To reproduce the table by the binomial theorem,
+replace each monomial $x^j$ by $(A+By)^j(C+Dy)^{14-j}$ for the indicated
+substitution $x=(A+By)/(C+Dy)$. The script \texttt{checks/check\_bounds.py}
+also prints all coefficients using rational arithmetic. This proves both
+scalar inequalities and hence the upper bound $\sqrt{10}/3$.
+
+\subsection*{Strictness in fixed dimension}
+The three rows for $P$ show that \eqref{firstpoly} is strict. For finite
+$t,u$ one has $v>-1$, so by affinity \eqref{cross} is strict as well.
+Hence if some $k_{ij}>0$, Lemma~\ref{kernel} gives $\mathcal E_\lambda>0$.
+If every $k_{ij}=0$, the first sum of \eqref{energy} is strictly positive
+because $g_{ii}=1$ and $\lambda>1$.
+
+To keep this strictness for singular nonzero $T$, start from the block
+factorization in Proposition~\ref{doubling}. Let $\Pi$ project onto the
+range of $V^*$ and replace $U$ by $U'=U\Pi$. This preserves $T$,
+decreases $UU^*$ in the positive order and gives
+$\operatorname{ran} U'=\operatorname{ran}T$. Now project $V$ on the right
+onto $\operatorname{ran}(U')^*$. Again the product is preserved and
+$VV^*$ can only decrease. Restricting the two factors to this last
+common column space gives $T=XY^*$ where $X,Y$ have exactly
+$r=\operatorname{rank}T$ columns and full column rank. Thus
+\[
+ P=XX^*\preceq P_0,\qquad
+ Q=YY^*=T^*P^\dagger T\preceq Q_0,
+\]
+where the inverse is on the range of $P$. Indeed
+$X^*(XX^*)^\dagger X=I_r$. Diagonalize $H^{-1/2}PH^{-1/2}$ on
+$\operatorname{ran}H=\operatorname{ran}T$ and extend the polar isometry
+to a unitary. The expansion \eqref{energy} now has $r$ terms in each
+index and the same strict proof applies.
+
+For a zero sum the ratio is zero. For fixed $m,n$ the set of tuples
+normalized by $\|\sum_i S(A_i)\|_\F=1$ is compact, since
+$\sum_i\tr|A_i|\le\sqrt n$. The maximum is therefore strictly below
+$\sqrt{10}/3$. Compactness does not give a dimension-independent gap.
+
+\newpage
+\sect{Two summands and strict improvements}
+For nonnegative weights $x_1,\ldots,x_{n-1}$ put $x_0=x_n=0$ and let
+$U,V$ have respective columns $x_i e_i$ and $x_{n-i}e_{i+1}$
+for $1\le i<n$. Let $R$ be reversal on $n-1$ coordinates. Define
+\[
+ E_\pm=(I\pm R)/2,\qquad A_\pm=UE_\pm V^* .
+\]
+Since $V^*V=RU^*UR$ and $RE_\pm=\pm E_\pm$, we have
+$E_\pm V^*VE_\pm=E_\pm U^*UE_\pm$. Squaring the proposed moduli gives
+$|A_\pm^*|=UE_\pm U^*$ and $|A_\pm|=VE_\pm V^*$. Hence
+\[
+ T=A_++A_-=\sum_{i=1}^{n-1}t_i e_ie_{i+1}^*,\qquad
+ t_i=x_i x_{n-i}.
+\]
+With $t_0=t_n=0$, the diagonals of $2S(T)$ and $2\sum_\pm S(A_\pm)$
+are respectively $t_{i-1}+t_i$ and $d_i=x_i^2+x_{n+1-i}^2$. Thus the
+$p$th power of the ratio for $1\le p<\infty$ is
+\begin{equation}\label{path}
+ R_p(x)^p=\frac{\sum_{i=1}^n(t_{i-1}+t_i)^p}{\sum_{i=1}^n d_i^p}.
+\end{equation}
+For $n=3$ take $x=(\sqrt{s},1/\sqrt{s})$ with $s=2^{(p-1)/(2p)}$.
+This minimizes $2s^p+(2/s)^p$ and gives the lower curve
+\[
+ L_p=\bigl(2^{(p-3)/2}+2^{-(p+1)/2}\bigr)^{1/p}
+\]
+recorded in \cite{MI,C}. For $p=2$ this recovers the equality example
+of Theorem~\ref{main}. Further exact examples from \eqref{path} are
+\begin{center}
+\begin{tabular}{clll}
+\hline
+$n$ & $x$ & first half of $(d_i)$ & $R_2(x)^2$\\ \hline
+4 & $(5,8,3)$ & $(25,73)$ & $3233/2977$\\
+6 & $(10,33,51,20,3)$ & $(100,1098,3001)$ & $11111121/10221605$\\ \hline
+\end{tabular}
+\end{center}
+The other half is the reverse. Zero padding proves the stated lower
+bounds in all larger dimensions.
+
+\begin{prop}\label{paths}
+For every $1<p<\infty$, $m\ge2$ and $n\ge5$ one has $\cs_p(m,n)>L_p$.
+More generally, any positive weight list in \eqref{path} admits a strict
+improvement upon adjoining two weights.
+\end{prop}
+\begin{proof}
+Replace $x$ by $(\varepsilon^{(1-\theta)/2},x,\varepsilon^{(1+\theta)/2})$,
+where $0<\theta<1-1/p$. The two new edge weights are $\varepsilon$.
+The numerator increases by
+$p(t_1^{p-1}+t_{n-1}^{p-1})\varepsilon+o(\varepsilon)$.
+The original end entries of the denominator diagonal increase by
+$\varepsilon^{1+\theta}$ and the new end entries equal
+$\varepsilon^{1-\theta}$. Consequently the denominator changes by
+$O(\varepsilon^{1+\theta}+\varepsilon^{p(1-\theta)})=o(\varepsilon)$.
+Start with the three-dimensional example and pad by zeros.
+\end{proof}
+
+For clarity, the sharp three-dimensional pair in this notation is
+\[
+ A_\pm=\frac12\begin{pmatrix}0&1&\pm s\\0&\pm1/s&1\\0&0&0\end{pmatrix},
+ \qquad s=2^{1/4}.
+\]
+It gives $2S(T)=\diag(1,2,1)$ and
+$2(S(A_+)+S(A_-))=\diag(s,2/s,s)$, hence the squared ratio
+$6/(2s^2+4/s^2)=3/(2\sqrt2)$.
+\newpage
+
+\sect{The sharp upper bound in dimension three}
+Return to \eqref{energy}, now with $n=3$ and $\lambda=\gamma=3/(2\sqrt2)$.
+By \eqref{det}, $\prod_i r_i=1$. Order the $r_i$ increasingly.
+If $r_2>1$, interchange $u_i,v_i$, invert the $r_i$ and reverse the order.
+This simply exchanges the two terms in each matrix sum. Hence we may take
+\[
+ r_1=x,\quad r_2=y,\quad r_3=1/(xy),\qquad 0<x\le y\le1.
+\]
+Use the positive quantities $d_i=\sqrt{\gamma\cosh(2t_i)-1}$ (unrelated
+to the path diagonals above), $s_i=\alpha_i d_i$ and set
+\[
+ L_{ij}=\frac{\gamma\cosh(t_i+t_j)-1}{d_i d_j},\qquad
+ M_{ij}=\frac{1-\gamma r_i/r_j}{2d_i d_j}.
+\]
+Then \eqref{energy} equals
+\begin{equation}\label{form}
+ \sum_i s_i^2+2\sum_{i<j} L_{ij}s_is_jg_{ij}
+ -2\sum_{i,j} M_{ij}s_is_jk_{ij}.
+\end{equation}
+All $L_{ij}>0$, and $M_{ij}<0$ for $i\ge j$.
+For $i<j$, put $\rho=r_i/r_j$ and
+$J=\gamma(r_i^2+r_j^{-2})-1-\rho^2$. Expanding and using
+$\gamma^2-1=1/8$ gives
+$4\rho^2 d_i^2d_j^2=J^2+(1-\rho^2)^2/8$.
+For $\rho<1$ we therefore have
+\begin{equation}\label{edge}
+ (M_{ij})_+=
+ \left(1-\frac{(1-\sqrt2\rho)^2}{1-\rho^2}\right)_+
+ \frac{1-\rho^2}{\sqrt{(1-\rho^2)^2+8J^2}}\le1 .
+\end{equation}
+Here $a_+=\max(a,0)$ and the left side vanishes for $\rho=1$.
+
+\begin{lem}[Four vectors]\label{four}
+For unit $z_1,\ldots,z_4\in\mathbb C^3$, with $b_{ij}=|z_i^*z_j|^2$,
+\[
+ \sum_{i<j}b_{ij}+b_{13}+b_{24}\ge4/5.
+\]
+\end{lem}
+\begin{proof}
+Take $\sum_i\lambda_i z_i=0$ with $\sum_i|\lambda_i|^2=1$.
+Let $a_i=|\lambda_i|^2$, $w_{13}=w_{24}=2$ and all other $w_{ij}=1$.
+Expanding the squared norm and applying Cauchy--Schwarz gives
+\[
+ 1\le2\sqrt{\sum_{i<j}w_{ij} b_{ij}}\sqrt{\sum_{i<j}a_i a_j/w_{ij}} .
+\]
+Twice the last sum equals $1-\sum_i a_i^2-a_1a_3-a_2a_4$, at most
+$1-\frac34((a_1+a_3)^2+(a_2+a_4)^2)\le5/8$.
+\end{proof}
+The bound is sharp. The real symmetric Gram matrix with diagonal $1$
+and off-diagonal entries $-2/(5w_{ij})$ has eigenvalues
+$0,6/5,6/5,8/5$ and gives equality.
+Apply Lemma~\ref{four} to $(v_1,v_2,u_2,u_3)$ to obtain
+\begin{equation}\label{charge}
+ g_{12}+g_{23}+2k_{21}+2k_{32}+k_{31}+k_{22}\ge4/5.
+\end{equation}
+
+For $A,B\ge0$, $0\le w\le1$, put
+\[
+ \Phi(A,B,w)=\tfrac12\left(A-B+\sqrt{(A-B)^2+4ABw^2}\right).
+\]
+If $w^2=1-|a^*b|^2$ for unit vectors $a,b$, this is the largest eigenvalue
+of $Aaa^*-Bbb^*$ in dimension three. Indeed, on a two-plane containing
+both vectors the trace is $A-B$ and the determinant is $-ABw^2$.
+Thus for unit $z$,
+\begin{equation}\label{phi}
+ A|a^*z|^2-B|b^*z|^2\le\Phi(A,B,w).
+\end{equation}
+The variational characterization shows joint convexity in $(A,B)$,
+monotonic increase in $A$, decrease in $B$, and $\Phi\le A$.
+The formula shows monotonic increase in $w$.
+
+\subsection*{Four scalar variables}
+Divide \eqref{form} by $(s_1+s_3)^2$ and write $(p,q,r)=(s_1,s_2,s_3)/(s_1+s_3)$,
+so $p+r=1$ and $q>0$. Here $p$ is a scalar weight, no longer a norm index.
+Let
+\begin{align*}
+ (a,b,c)&=((M_{12})_+,(M_{23})_+,(M_{13})_+),\quad (h,j)=(L_{12},L_{23}),\\
+ (l,m,k,e)&=(-M_{21},-M_{32},-M_{31},-M_{22}),\\
+ w&=\sqrt{1-k_{13}},\qquad D=\sqrt{p^2+r^2-2cpr(1-w^2)}.
+\end{align*}
+The letters $m,k$ here are coefficients. We may increase $a,b,c$ up to
+one and decrease the six other coefficients down to zero. Discarding
+the nonnegative terms involving $g_{13},k_{11},k_{33}$ gives the lower bound
+\begin{align}
+ &D^2+2kprk_{31}+(1+2ek_{22})q^2\notag\\
+ &\qquad+2q(hpg_{12}+jrg_{23}+lpk_{21}+mrk_{32}-apk_{12}-brk_{23}).
+ \label{relax}
+\end{align}
+After division by $2q$, the first line is at least
+$\sqrt{D^2+2kprk_{31}}\sqrt{1+2ek_{22}}$ by the arithmetic-geometric
+mean inequality. Bound each concave square root below by its chord
+on $[0,1]$ in $k_{31}$ or $k_{22}$, then drop the nonnegative product
+of increments. The result is at least
+\[
+ D+(\sqrt{D^2+2kpr}-D)k_{31}+D(\sqrt{1+2e}-1)k_{22}.
+\]
+Choose any
+\begin{equation}\label{eta}
+ 0\le\eta\le\min\left\{hp,jr,lp/2,mr/2,\sqrt{D^2+2kpr}-D,
+ D(\sqrt{1+2e}-1)\right\}.
+\end{equation}
+Reserve $\eta$ times the left side of \eqref{charge}. The two remaining
+differences of unfavorable and favorable contributions are bounded using
+\eqref{phi} with $z=v_2,u_2$ respectively and the pair $u_1,v_3$ in the
+appropriate order:
+\begin{align*}
+ apk_{12}-(jr-\eta)g_{23}&\le\Phi(ap,jr-\eta,w),\\
+ brk_{23}-(hp-\eta)g_{12}&\le\Phi(br,hp-\eta,w).
+\end{align*}
+Thus \eqref{relax} is nonnegative if
+\begin{equation}\label{target}
+ \Phi(ap,jr-\eta,w)+\Phi(br,hp-\eta,w)\le D+4\eta/5 .
+\end{equation}
+
+\begin{lem}[Finite certificate]\label{finite}
+For every $0<x<y\le1$ there is a choice of coefficients modified in
+the allowed directions such that for every $p,w\in[0,1]$ there is an
+$\eta$ satisfying \eqref{eta} and \eqref{target}.
+\end{lem}
+The proof occupies the next section. At $x=y$ use continuity of \eqref{form}
+with the weights and vectors fixed. This lemma, \eqref{relax},
+\eqref{energy} and \eqref{minimum} prove the remaining upper bound of
+Theorem~\ref{main}. The example in \eqref{path} shows sharpness.
+
+\newpage
+\sect{Proof of the finite certificate}
+The companion source \texttt{checks/verify\_S3.cpp} is part of the proof.
+An outer subdivision of the $(x,y)$ triangle computes adverse coefficient
+bounds on each box. An inner subdivision of the $(p,w)$ square then
+verifies the sufficient inequalities with those fixed bounds.
+
+\subsection*{Outer bounds}
+Put $z=xy$, $G(v)=((1-v)^2+(\gamma-1)(1+v^2))/2$ and
+$f=\sqrt{G(x^2)}$, $g=\sqrt{G(y^2)}$, $i_0=\sqrt{G(z^2)}$.
+Substitution gives $d_1=f/x$, $d_2=g/y$, $d_3=i_0/z$ and
+\begin{align*}
+ h&=G(z)/(fg), & j&=y^2G(x)/(gi_0), & e&=(\gamma-1)y^2/(2g^2),\\
+ l&=y(\gamma y-x)/(2fg), & m&=(\gamma-yz)/(2gi_0), & k&=(\gamma-xz)/(2fi_0).
+\end{align*}
+The two terms defining $G$ are separately monotone on $[0,1]$.
+Use upper denominator bounds and lower numerator bounds, clipping
+$\gamma y-x$ below at zero. For \eqref{edge} the parameters are
+\begin{center}
+\begin{tabular}{ccll}
+\hline
+ & $\rho$ & scaled $1-\rho^2$ & scaled $J$\\ \hline
+$a$ & $x/y$ & $y^2-x^2$ & $\gamma(1+z^2)-x^2-y^2$\\
+$b$ & $yz$ & $1-y^2z^2$ & $\gamma(y^2+z^2)-1-y^2z^2$\\
+$c$ & $xz$ & $1-x^2z^2$ & $\gamma(x^2+z^2)-1-x^2z^2$\\ \hline
+\end{tabular}
+\end{center}
+The scale is $y^2$ in the first row and one otherwise. Use the distance
+of the interval for $1-\sqrt2\rho$ from zero and an upper bound on the
+unscaled $1-\rho^2$ in the first factor of \eqref{edge}. If the lower
+bound on $\gamma\rho$ is at least one, return zero. The second factor
+increases in the scaled $1-\rho^2$ and decreases in the scaled $|J|$.
+For the first row the scaled $J$ is nonnegative since
+$(1-x^2)(1-y^2)\ge0$. For the last two rows the formula increases in
+each of its arguments $(y,z)$ or $(x,z)$, so interval endpoints give
+bounds before taking distance from zero. The bound one on either
+factor is always available. On boxes touching $y=0$ the ratio $x/y$
+is bounded above by one whenever the lower endpoint of $y$ is zero.
+
+\subsection*{Inner bounds}
+On $[p_-,p_+]\times[w_-,w_+]$ split at $p=1/2$ before testing.
+Let $L,U$ bound $2pr$ below and above, computed at the endpoints since
+$p$ lies on one side of $1/2$. Let $\sigma_0,\sigma_1$ bound $c(1-w^2)$
+in $[0,1]$.
+
+\paragraph{Near a possible zero.}
+For $B>A\ge0$, rationalization yields $\Phi(A,B,w)\le ABw^2/(B-A)$.
+In each pair $(ap,jr),(br,hp)$ use an upper $A$ and a lower $B$,
+writing the resulting bounds as $(A_i,B_i)$. If both gaps are positive and
+\[
+ w_+\sum_{i=1}^2\frac{A_iB_i}{B_i-A_i}\le\sqrt L,
+\]
+then $\eta=0$ works since $D\ge w\sqrt L$. The code skips this sufficient
+test for small gaps and proceeds to the general test.
+
+\paragraph{General test.}
+Put $d=|2p-1|$ and let $d_*$ denote its value at the midpoint.
+By Cauchy--Schwarz,
+\[
+ D\ge F(d)=\sqrt{\frac{1-\sigma_1+(1+\sigma_1)d^2}{2}}
+ \ge\frac{1-\sigma_1+(1+\sigma_1)d_*d}{2F(d_*)}.
+\]
+The right side is affine in $p$ on the half-interval and $d_*>0$.
+Its two endpoint values rounded down interpolate to a lower bound for
+$D$ throughout the box. For the fifth term of \eqref{eta} use
+\[
+ \sqrt{D^2+2kpr}-D\ \ge\
+ \frac{2kpr}{\sqrt{1-L(1+\sigma_0)}+\sqrt{1+U(k-1)_+}}.
+\]
+Indeed $D^2=1-2pr(1+c(1-w^2))$. Rationalize when $kpr>0$ and use zero
+otherwise. This lower bound is concave in $p$ and lies above its chord.
+
+At each endpoint of the $p$ interval compute a lower bound $E$ for the
+minimum in \eqref{eta} using the preceding bounds. Try $0,E,\lfloor E/2\rfloor$
+in fixed-point units. Require \eqref{target} with the lower endpoint
+estimate for $D$ and with $w_+$ on the left. Interpolate the successful
+choices of $\eta$ linearly. All constraints in \eqref{eta} hold by the
+affine or concave lower bounds. The left side at $w_+$ is convex in
+$p$ after interpolation and dominates the left side for smaller $w$.
+The right side dominates the interpolation of the certified right sides.
+This proves the inequality on the entire box.
+
+\subsection*{Integer arithmetic and coverage}
+An integer $a$ represents $a/N$, $N=2^{36}$. The routines
+\texttt{mul}, \texttt{divl}, \texttt{root} round down and
+\texttt{up}, \texttt{divh}, \texttt{rt} bound from above.
+Products passed to directed rounding are nonnegative, including squares
+of signed differences. Each integer square root checks
+$b^2\le Na<(b+1)^2$ (zero is returned directly).
+The code uses signed 64-bit storage and signed 128-bit intermediate
+products. Products of two signed 64-bit inputs, including the rounding
+offset below $2^{36}$, fit the latter type. Each rescaled product or
+quotient is checked to lie in $[0,2^{54}]$. The remaining fixed-point
+sums and small multiples fit 64 bits (even $64\cdot2^{54}<2^{63}$).
+Square roots on signed nonnegative inputs are below $2^{50}$ in stored
+units. The run was also checked with signed-overflow traps.
+
+The outer routine clips each box to the coordinate bounds implied by
+$x<y$ and discards a box only when its lower $x$ endpoint is at least
+its upper $y$ endpoint. Splits share their endpoints. An unsuccessful
+inner search causes an outer split. Exhausting the outer limit or failing
+a range check terminates the program with an error. Every accepted split
+requires both children. Running the distributed source gives
+\begin{verbatim}
+VERIFIED
+outer=5591 certified=2796 inner=57103022 local=7322
+max_depth_xy=20 max_depth_pw=23
+\end{verbatim}
+Here \texttt{inner} counts calls, including abandoned attempts. The
+2,796 successful outer boxes cover the required triangle. This concludes
+the computer-assisted proof of Lemma~\ref{finite}.
+
+\newpage
+\sect{A necessary condition for attaining the supremum}
+A related argument restricts possible extremizers when dimension can vary.
+\begin{cor}
+If a tuple attains $\sup_{n\ge2}\cs_p(m,n)$ for fixed $m\ge2$ and
+$1<p<\infty$, its sum $T$ satisfies $\ker T=\ker T^*$.
+\end{cor}
+\begin{proof}
+Otherwise take a unit $u\in\ker T^*\setminus\ker T$ and a new orthogonal
+coordinate $e$. Extend all matrices by zero. Add to \eqref{block} the
+positive outer product of
+$\binom{\varepsilon^{(1+\theta)/2}u}{\varepsilon^{(1-\theta)/2}e}$
+with itself, using $\theta$ as above. The new off-diagonal block is
+$T+\varepsilon ue^*$. Its two moduli sum to
+$N+\varepsilon(uu^*+ee^*)$, $N=|T^*|+|T|$, by the orthogonality of
+both initial and final spaces. The trace of its $p$th power increases
+by at least $p\varepsilon\,u^*N^{p-1}u$ with positive coefficient.
+Indeed, in an eigenbasis of $N$, convexity bounds the trace of the
+power below by the sum of powers of the diagonal entries. Apply the
+scalar tangent inequality to these entries. The old diagonal-block sum
+receives a perturbation of norm $\varepsilon^{1+\theta}$ and the new
+coordinate contributes $\varepsilon^{p(1-\theta)}$ to the trace of
+the power. The triangle inequality thus bounds the change by
+$o(\varepsilon)$. Proposition~\ref{doubling}
+turns the improved block into two summands, a contradiction.
+\end{proof}
+
+\section*{Scope and provenance}
+The exact dimension-free Frobenius constant is still undetermined by
+these arguments. For every $m\ge2$ they give
+\[
+ 1.04260\ldots=\sqrt{11111121/10221605}
+ \ \le\ \sup_n\cs_2(m,n)\ \le\ \sqrt{10}/3=1.05409\ldots .
+\]
+This is an AI-assisted research preprint, released for independent review.
+The initial dimension-three proof and program were developed with ChatGPT.
+OpenAI Codex contributed mathematical arguments, literature searches,
+manuscript preparation and computational checks. The two programs check
+specified scalar calculations. They do not formally verify the matrix
+reductions. No external peer review or formal proof is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Z} T. Zhang, \emph{Operator symmetric moduli and sharp triangle
+inequalities}, 2026. \href{https://arxiv.org/abs/2603.01046}{arXiv:2603.01046}.
+\bibitem{BZ} J.-C. Bourin and T. Zhang, \emph{Matrix Triangle Inequalities:
+Past, Present, and Future}, 2026.
+\href{https://arxiv.org/abs/2610.30538}{arXiv:2610.30538}.
+\bibitem{MI} Open Problems in Numerical Linear Algebra,
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/matrix-inequalities-and-norms/MI-09/README.md}{MI-09, Sharp Schatten triangle constants for the arithmetic symmetric modulus}.
+Contributions by M. J. Colbrook and D. Hernandez. Entry dated 1 December 2026.
+\bibitem{C} Carptopus, \emph{Sharp Schatten constants for the arithmetic
+symmetric modulus: dimension two and rank-two strata}, preprint,
+15 October 2026. \href{https://doi.org/10.5281/zenodo.23395582}{doi:10.5281/zenodo.23395582}.
+\end{thebibliography}
+\end{document}
